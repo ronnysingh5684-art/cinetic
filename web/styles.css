@@ -1,0 +1,152 @@
+:root {
+  color: #f7f8fa;
+  background: #090b10;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(69, 125, 255, 0.15), transparent 28rem),
+    #090b10;
+}
+
+.hero {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 72px 24px 36px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #86aaff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 0.96;
+  letter-spacing: -0.055em;
+}
+
+.lede {
+  max-width: 620px;
+  margin: 24px 0 0;
+  color: #afb5c2;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.card {
+  overflow: hidden;
+  border: 1px solid #252a35;
+  border-radius: 16px;
+  background: #11141b;
+  cursor: pointer;
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.card:hover,
+.card:focus-visible {
+  transform: translateY(-3px);
+  border-color: #4c70b8;
+  outline: none;
+}
+
+.poster {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: block;
+  object-fit: cover;
+  background: #1b202b;
+}
+
+.poster-fallback {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  color: #86aaff;
+  background: linear-gradient(135deg, #17233a, #11141b);
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.card-copy {
+  padding: 18px;
+}
+
+.card h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+  color: #afb5c2;
+  line-height: 1.45;
+}
+
+.empty-state {
+  color: #afb5c2;
+}
+
+dialog {
+  width: min(960px, calc(100vw - 32px));
+  border: 0;
+  border-radius: 16px;
+  padding: 48px 0 0;
+  background: #090b10;
+}
+
+dialog::backdrop { background: rgba(0, 0, 0, 0.82); }
+
+dialog video {
+  width: 100%;
+  max-height: 75vh;
+  display: block;
+  background: #000;
+}
+
+.close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: #fff;
+  background: #252a35;
+  cursor: pointer;
+}
+
+@media (max-width: 900px) {
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 580px) {
+  .hero { padding-top: 48px; }
+  .video-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090b10" />
+    <title>Cinetic Video Library</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <p class="eyebrow">Cinetic Studio</p>
+      <h1>Videos created from briefs</h1>
+      <p class="lede">A local library for rendered films, source briefs and publishing-ready catalogs.</p>
+    </header>
+    <main>
+      <div id="video-grid" class="video-grid" aria-live="polite"></div>
+      <p id="empty-state" class="empty-state" hidden>No videos published yet.</p>
+    </main>
+    <dialog id="player">
+      <button id="close-player" class="close" type="button" aria-label="Close video">Close</button>
+      <video id="player-video" controls playsinline></video>
+    </dialog>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

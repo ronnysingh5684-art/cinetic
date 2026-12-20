@@ -6,6 +6,20 @@ license: MIT
 
 # Cinetic v3
 
+## Brief-to-publishing pipeline
+
+Use the repository automation for repeatable video production:
+
+1. Write a JSON brief with `title`, `audience`, `promise`, `format`, `duration_seconds`, `language`, optional `features`, `restrictions` and `destination`.
+2. Run `python3 scripts/auto_video.py prepare <brief.json> --scaffold --out <project-directory>`.
+3. Build and review the Cinetic film in the scaffolded project. Keep `BRIEF.md`, `BEATS.md`, source files and `CREDITS.md` together.
+4. Render the final MP4 or WebM.
+5. Run `python3 scripts/auto_video.py publish <video.mp4> --brief <brief.json> --poster <poster.png>`.
+6. Run `python3 scripts/auto_video.py validate`.
+7. Serve `web/` locally for review, or publish that folder with GitHub Pages.
+
+The pipeline prepares and publishes media. It does not upload to a social network or bypass that platform's authorization. Publishing credentials and destination accounts must be supplied explicitly by the user.
+
 Deliver a playable movie and rebuildable source outside this folder. Make its point clear on mute. Put the strongest idea into the motion itself. The score should make the edit feel inevitable.
 
 **For a new film, open the [effects toolbox](references/effects.md) before storyboarding.** Start in action. Give the first two seconds a visible change specific to the subject. Make a short moving proof with an actual handoff between two compositions. Start from the intended viewer experience, then choose the few techniques that will make it happen.
